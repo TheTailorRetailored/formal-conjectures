@@ -72,20 +72,19 @@ end KacPolynomial
 /--
 Let `f(z)=∑_{0≤k≤n} ϵ_k z^k` be a random polynomial, where `ϵ_k∈{−1,1}` independently uniformly at
 random for `0≤k≤n`.
-Is it true that the number of roots of `f(z)` in `{z∈C:|z|≤1}` is, almost surely, `(1/2+o(1))n`?
 
-Formalization note: here the goal seems to mean that
-` ℙ(| #roots of f in unit disk - n/2 | ≥ o(1)) → 0` as `n → ∞`
-This is quite awkward to formalise!
+Erdős Problem 522 asks whether the number of roots of `f(z)` in `{z∈C:|z|≤1}` is, almost surely,
+`(1/2+o(1))n`. The statement below instead formalizes an *in-probability* version:
+`ℙ(|R_n - n/2| ≥ o(n)·n) → 0` as `n → ∞`.
 -/
 @[category research solved, AMS 12 60]
-theorem erdos_522 :
+theorem erdos_522.variants.in_probability :
     ∃ p o : ℕ → ℝ, Filter.Tendsto o Filter.atTop (𝓝 0) ∧
     Filter.Tendsto p Filter.atTop (𝓝 0) ∧
     ∀ (Ω : Type*) [MeasureSpace Ω] [IsProbabilityMeasure (ℙ : Measure Ω)]
       (n : ℕ) (hn : 1 ≤ n) (f : KacPolynomial n ({-1, 1} : Set ℂ) Ω),
       (ℙ {ω | |(f.roots ω).countP
-        (· ∈ Metric.closedBall 0 1) - (n / 2 : ℝ)| ≥ (o n) * n }).toReal ≤ p n := by
+        (· ∈ Metric.closedBall 0 1) - ((n : ℝ) / 2)| ≥ (o n) * n }).toReal ≤ p n := by
   sorry
 
 /--
@@ -109,7 +108,7 @@ theorem erdos_522.variants.yakir_solution :
     ∀ (Ω : Type*) [MeasureSpace Ω] [IsProbabilityMeasure (ℙ : Measure Ω)]
       (n : ℕ) (hn : 2 ≤ n) (f : KacPolynomial n ({-1, 1} : Set ℂ) Ω),
        (ℙ {ω | |(f.roots ω).countP
-         (· ∈ Metric.closedBall 0 1) - (n / 2 : ℝ)| ≥ n^(9/10 : ℝ) }).toReal ≤ p n := by
+         (· ∈ Metric.closedBall 0 1) - ((n : ℝ) / 2)| ≥ n^(9/10 : ℝ) }).toReal ≤ p n := by
   sorry
 
 end Erdos522
